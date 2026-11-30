@@ -73,6 +73,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .preuves{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sable);font-size:12.5px}
 .preuves a{text-decoration:none}
 
+/* 1 bis. Quel est ton besoin ? */
+#besoins{padding:8px 0 40px}
+#besoins h2{font-size:26px;margin:10px 0 14px}
+.cartes-besoin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.carte-besoin{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--vert);color:var(--creme);overflow:hidden;box-shadow:0 8px 20px rgba(38,46,33,.12)}
+.carte-besoin .img{display:block;aspect-ratio:4/5;background:center/cover no-repeat;transition:transform .35s}
+.carte-besoin:hover .img{transform:scale(1.03)}
+.carte-besoin .haut{position:absolute;left:0;right:0;top:0;padding:10px 10px 28px;background:linear-gradient(180deg,rgba(20,24,18,.62),rgba(20,24,18,0))}
+.carte-besoin .num{display:block;font:600 10.5px/1 'IBM Plex Mono',monospace;color:#E3B784;letter-spacing:.08em}
+.carte-besoin .nom{display:block;font:600 14.5px/1.2 'IBM Plex Mono',monospace;margin-top:5px;letter-spacing:-.01em}
+.carte-besoin .pied{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px;font:700 10.5px/1.2 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.carte-besoin .choisi{display:none}
+.carte-besoin[aria-pressed="true"] .pied{background:var(--brun)}
+.carte-besoin[aria-pressed="true"] .choisi{display:inline}
+.carte-besoin[aria-pressed="true"] .choisir{display:none}
+
 /* 2. Comment ça marche */
 #gestes{background:var(--beige);padding:44px 0 46px}
 #gestes h2{font-size:28px;margin:12px 0 12px}
@@ -243,6 +259,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #hero .bouton{width:auto;margin-top:26px;padding:19px 30px;font-size:18px}
   .sous-bouton{justify-content:flex-start;font-size:13.5px;margin-top:12px}
   .preuves{justify-content:flex-start;gap:12px 26px;font-size:14px;margin-top:26px;padding-top:18px;max-width:560px}
+  #besoins{padding:0 0 80px}
+  #besoins h2{font-size:40px;margin:16px 0 26px}
+  .cartes-besoin{grid-template-columns:repeat(4,1fr);gap:14px}
+  .carte-besoin .haut{padding:16px 16px 40px}
+  .carte-besoin .num{font-size:12px}
+  .carte-besoin .nom{font-size:20px;margin-top:8px}
+  .carte-besoin .pied{padding:15px 16px;font-size:12.5px}
   #gestes{padding:84px 0 88px}
   #gestes h2{font-size:44px;max-width:15em;margin:16px 0 16px}
   #gestes .intro{font-size:18px}
@@ -367,6 +390,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Huiles françaises</span>
         <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Vidéos des gestes incluses</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 bis. QUEL EST TON BESOIN ? (cartes reprises du site, mènent au configurateur réglé) -->
+<section id="besoins">
+  <div class="wrap">
+    <p class="sur">Ton besoin</p>
+    <h2 class="titre">Quel est ton <em>besoin ?</em></h2>
+    <div class="cartes-besoin">
+      <button class="carte-besoin" data-carte="rides" aria-pressed="false"><span class="img" style="background-image:url(assets/besoin-1.jpg)"></span><span class="haut"><span class="num">01</span><span class="nom">Rides et ridules</span></span><span class="pied"><span class="choisir">Choisir ce rituel</span><span class="choisi">✓ Rituel choisi</span><span aria-hidden="true">→</span></span></button>
+      <button class="carte-besoin" data-carte="eclat" aria-pressed="false"><span class="img" style="background-image:url(assets/besoin-2.jpg)"></span><span class="haut"><span class="num">02</span><span class="nom">Teint terne et manque d'éclat</span></span><span class="pied"><span class="choisir">Choisir ce rituel</span><span class="choisi">✓ Rituel choisi</span><span aria-hidden="true">→</span></span></button>
+      <button class="carte-besoin" data-carte="relachement" aria-pressed="false"><span class="img" style="background-image:url(assets/besoin-3.jpg)"></span><span class="haut"><span class="num">03</span><span class="nom">Relâchement du visage</span></span><span class="pied"><span class="choisir">Choisir ce rituel</span><span class="choisi">✓ Rituel choisi</span><span aria-hidden="true">→</span></span></button>
+      <button class="carte-besoin" data-carte="rougeurs" aria-pressed="false"><span class="img" style="background-image:url(assets/besoin-4.jpg)"></span><span class="haut"><span class="num">04</span><span class="nom">Rougeurs</span></span><span class="pied"><span class="choisir">Choisir ce rituel</span><span class="choisi">✓ Rituel choisi</span><span aria-hidden="true">→</span></span></button>
     </div>
   </div>
 </section>
@@ -606,9 +643,9 @@ var Rituel = (function(){
     rougeurs:   {recap:'rougeurs', court:'rougeurs', huile:{mature:'prune', mixte:'prune'}, sansPeau:true}
   };
   var gs = {prune:'assets/Gua_sha_prune.webp', orange:'assets/Gua_sha_orange.webp'};
-  var etat = {besoin:'rides', peau:'mature', formule:'complet', couleur:'prune', manuel:null};
+  var etat = {besoin:'rides', peau:'mature', formule:'complet', couleur:'prune', manuel:null, choisi:false};
   var p = new URLSearchParams(location.search).get('besoin');
-  if (p && besoins[p]) etat.besoin = p;
+  if (p && besoins[p]) { etat.besoin = p; etat.choisi = true; }
   var $ = function(id){ return document.getElementById(id); };
 
   function presser(selecteur, attr, valeur){
@@ -628,6 +665,8 @@ var Rituel = (function(){
       lienAutre.textContent = cle === conseil ? "Ou choisis l'huile de " + huiles[autre].court : "Revenir à l'huile conseillée (" + huiles[conseil].court + ")";
     }
     presser('[data-besoin]', 'besoin', etat.besoin);
+    // Les cartes du haut ne s'affichent « choisies » qu'après un vrai choix
+    document.querySelectorAll('[data-carte]').forEach(function(c){ c.setAttribute('aria-pressed', etat.choisi && c.dataset.carte === etat.besoin ? 'true' : 'false'); });
     presser('[data-peau]', 'peau', etat.peau);
     presser('[data-formule]', 'formule', etat.formule);
     presser('[data-couleur]', 'couleur', etat.couleur);
@@ -651,6 +690,13 @@ var Rituel = (function(){
     if (barre) barre.textContent = 'Rituel ' + be.court + ' · ' + (complet ? '55 €' : '25 €');
   }
   document.addEventListener('click', function(e){
+    var carte = e.target.closest('[data-carte]');
+    if (carte) {
+      etat.besoin = carte.dataset.carte; etat.manuel = null; etat.choisi = true;
+      maj();
+      document.getElementById('compose').scrollIntoView({behavior:'smooth'});
+      return;
+    }
     if (e.target.closest('#autre-huile')) {
       var vers = e.target.closest('#autre-huile').dataset.vers;
       var be = besoins[etat.besoin];
@@ -659,7 +705,7 @@ var Rituel = (function(){
     }
     var b = e.target.closest('[data-besoin],[data-peau],[data-formule],[data-couleur]');
     if (!b) return;
-    if (b.dataset.besoin) { etat.besoin = b.dataset.besoin; etat.manuel = null; }
+    if (b.dataset.besoin) { etat.besoin = b.dataset.besoin; etat.manuel = null; etat.choisi = true; }
     if (b.dataset.peau) { etat.peau = b.dataset.peau; etat.manuel = null; }
     if (b.dataset.formule) etat.formule = b.dataset.formule;
     if (b.dataset.couleur) etat.couleur = b.dataset.couleur;
