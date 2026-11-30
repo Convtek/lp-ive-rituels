@@ -150,10 +150,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .etude h2{font-size:27px;margin:12px 0 12px}
 .etude h2 em{color:#E3B784}
 .etude .intro{font-size:15px;line-height:1.55;color:rgba(252,242,228,.86);max-width:38em}
-.chiffres{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 18px}
-.chiffre b{display:block;font:600 36px/1 'IBM Plex Mono',monospace;color:#E3B784;letter-spacing:-.03em;white-space:nowrap}
-.chiffre span{display:block;font:600 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
-.renvoi{font-size:12px;line-height:1.5;color:rgba(252,242,228,.72);border-top:1px solid rgba(252,242,228,.18);padding-top:12px}
+.etude-grille{display:grid;gap:22px;margin-top:22px}
+.mini{font:600 10.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#E3B784;margin-bottom:12px}
+.test{background:#323D2C;padding:18px 18px 6px}
+.test .ligne{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(252,242,228,.14)}
+.test .ligne:first-of-type{border-top:0}
+.test .ligne b{font:600 22px/1 'IBM Plex Mono',monospace;color:var(--creme);white-space:nowrap}
+.test .ligne span{font-size:14px;line-height:1.45;color:rgba(252,242,228,.86)}
+.chiffres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chiffre{background:#323D2C;padding:16px 14px}
+.chiffre b{display:block;font:600 30px/1 'IBM Plex Mono',monospace;color:#E3B784;letter-spacing:-.03em;white-space:nowrap}
+.chiffre span{display:block;font:600 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.renvoi{font-size:12px;line-height:1.5;color:rgba(252,242,228,.72);margin-top:14px}
 .avis{padding:44px 0 40px}
 .avis h2{font-size:27px;margin:12px 0 18px}
 .cartes-avis{display:grid;gap:12px}
@@ -208,6 +216,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .barre .txt b{display:block;font-size:14.5px}
 .barre .txt span{font-size:12px;color:rgba(252,242,228,.75)}
 .barre .bouton{padding:13px 18px;font-size:15.5px}
+.barre .modif{display:none}
+.barre .court{display:inline}
+.barre .long{display:none}
 
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--vert);color:var(--creme);padding:12px 16px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -265,11 +276,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .recap .bouton{padding:20px;font-size:18px}
   .reass{justify-content:flex-start;font-size:13.5px}
   .etude{padding:80px 0}
-  .etude .grille-e{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
-  .etude h2{font-size:42px;margin:16px 0 16px}
-  .etude .intro{font-size:17px}
-  .chiffres{margin:0 0 22px;gap:28px}
-  .chiffre b{font-size:52px}
+  .etude h2{font-size:42px;margin:16px 0 0;max-width:18em}
+  .etude-grille{grid-template-columns:.85fr 1.15fr;gap:48px;margin-top:40px;align-items:start}
+  .test{padding:26px 26px 10px}
+  .test .ligne{grid-template-columns:104px 1fr;padding:18px 0}
+  .test .ligne b{font-size:30px}
+  .test .ligne span{font-size:16px}
+  .chiffres{gap:16px}
+  .chiffre{padding:26px 22px}
+  .chiffre b{font-size:46px}
+  .chiffre span{font-size:11.5px}
+  .renvoi{font-size:13px}
   .avis{padding:80px 0 72px}
   .avis h2{font-size:40px;margin:16px 0 28px}
   .cartes-avis{grid-template-columns:repeat(3,1fr);gap:20px}
@@ -293,9 +310,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #final{padding:88px 0 92px}
   #final h2{font-size:52px;margin-bottom:28px}
   #final .bouton{width:auto;padding:20px 34px;font-size:18px}
-  .pied{padding-bottom:24px}
-  .barre{display:none}
-  .toast{bottom:32px}
+  .pied{padding-bottom:96px}
+  .barre{padding:12px max(40px, calc((100% - var(--max)) / 2 + 40px));gap:24px}
+  .barre .txt b{font-size:17px}
+  .barre .txt span{font-size:13px}
+  .barre .modif{display:inline;font-size:14px;color:rgba(252,242,228,.85);text-underline-offset:3px}
+  .barre .modif:hover{color:var(--creme)}
+  .barre .bouton{padding:15px 26px;font-size:16px}
+  .barre .court{display:none}
+  .barre .long{display:inline}
+  .toast{bottom:96px}
 }
 </style>
 </head>
@@ -449,18 +473,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <!-- 4. PREUVES -->
 <section id="preuves">
   <div class="etude">
-    <div class="wrap grille-e">
-      <div>
-        <p class="sur">La méthode a été étudiée</p>
-        <h2 class="titre">3 minutes par jour, <em>des effets mesurés en 2 semaines.</em></h2>
-        <p class="intro">50 femmes de 40 à 60 ans ont pratiqué chaque jour 3 minutes d'automassage du visage avec une huile végétale, pendant 2 semaines.</p>
-      </div>
-      <div>
-        <div class="chiffres">
-          <div class="chiffre"><b>-23,8 %</b><span>de ridules*</span></div>
-          <div class="chiffre"><b>+16,7 %</b><span>d'éclat*</span></div>
+    <div class="wrap">
+      <p class="sur">Étude clinique</p>
+      <h2 class="titre">3 minutes d'automassage par jour : <em>des résultats mesurés en 2 semaines.</em></h2>
+      <div class="etude-grille">
+        <div class="test">
+          <p class="mini">Le test</p>
+          <div class="ligne"><b>50</b><span>femmes de 40 à 60 ans</span></div>
+          <div class="ligne"><b>3 min</b><span>d'automassage par jour, avec une huile végétale</span></div>
+          <div class="ligne"><b>2 sem.</b><span>de routine quotidienne</span></div>
         </div>
-        <p class="renvoi">*Étude Flament et al., International Journal of Cosmetic Science, 2023. Résultats de la méthode d'automassage, mesurés avec une huile végétale qui n'est pas une huile Ivé.</p>
+        <div>
+          <p class="mini">Les résultats mesurés*</p>
+          <div class="chiffres">
+            <div class="chiffre"><b>-23,8 %</b><span>Ridules</span></div>
+            <div class="chiffre"><b>+16,7 %</b><span>Éclat</span></div>
+            <div class="chiffre"><b>-4,9 %</b><span>Relâchement</span></div>
+            <div class="chiffre"><b>+4,4 %</b><span>Peau repulpée</span></div>
+          </div>
+          <p class="renvoi">*Résultats mesurés objectivement. Étude Flament et al., International Journal of Cosmetic Science, 2023. L'huile végétale utilisée n'est pas une huile Ivé : ce sont les résultats de la méthode d'automassage.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -540,7 +572,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <div class="barre" id="barre" aria-hidden="true">
   <div class="txt"><b id="barre-titre">Rituel rides · 55 €</b><span>Expédié en 48 h · vidéos incluses</span></div>
-  <button class="bouton" id="barre-ajouter" tabindex="-1">Ajouter</button>
+  <a class="modif" href="#compose" tabindex="-1">Modifier mon rituel</a>
+  <button class="bouton" id="barre-ajouter" tabindex="-1"><span class="court">Ajouter</span><span class="long">Ajouter au panier</span></button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -655,6 +688,7 @@ var Rituel = (function(){
     barre.classList.toggle('on', montrer);
     barre.setAttribute('aria-hidden', montrer ? 'false' : 'true');
     document.getElementById('barre-ajouter').tabIndex = montrer ? 0 : -1;
+    barre.querySelector('.modif').tabIndex = montrer ? 0 : -1;
   });
   cibles.forEach(function(c){ vus[c.id] = true; io.observe(c); });
   document.getElementById('barre-ajouter').addEventListener('click', Rituel.ajouter);
