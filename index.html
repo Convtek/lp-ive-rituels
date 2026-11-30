@@ -114,6 +114,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .huile-choisie .img{width:56px;height:56px;flex:none;background:center/cover no-repeat}
 .huile-choisie p{font-size:13px;line-height:1.4;color:#3B4236}
 .huile-choisie b{display:block;font-size:14.5px;color:var(--vert)}
+.autre-huile{display:inline-block;margin-top:8px;font-size:13px;color:var(--doux);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.autre-huile:hover{color:var(--vert)}
 .formule{display:flex;gap:12px;width:100%;text-align:left;background:var(--blanc-casse);border:1px solid var(--sable);padding:12px;margin-top:8px;position:relative;align-items:center}
 .formule[aria-pressed="true"]{border:1.5px solid var(--brun);background:#F8E6CC}
 .formule .imgs{display:flex;flex:none}
@@ -405,6 +407,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             <button class="puce" data-peau="mixte" aria-pressed="false">Mixte à grasse</button>
           </div>
           <div class="huile-choisie"><div class="img" id="huile-img" style="background-image:url(assets/Huile_Courge_3.webp)"></div><p><b id="huile-nom">Ton huile : courge BIO</b><span id="huile-desc">Riche en bêta-carotène, elle nourrit et repulpe les peaux matures et ternes.</span></p></div>
+          <button class="autre-huile" id="autre-huile" type="button">Ou choisis l'huile de noisette</button>
         </div>
 
         <div class="etape-c">
@@ -570,7 +573,7 @@ var Rituel = (function(){
     rougeurs:   {recap:'rougeurs', court:'rougeurs', huile:{mature:'prune', mixte:'prune'}, sansPeau:true}
   };
   var gs = {prune:'assets/Gua_sha_prune.webp', orange:'assets/Gua_sha_orange.webp'};
-  var etat = {besoin:'rides', peau:'mature', formule:'complet', couleur:'prune'};
+  var etat = {besoin:'rides', peau:'mature', formule:'complet', couleur:'prune', manuel:null};
   var p = new URLSearchParams(location.search).get('besoin');
   if (p && besoins[p]) etat.besoin = p;
   var $ = function(id){ return document.getElementById(id); };
@@ -579,7 +582,18 @@ var Rituel = (function(){
     document.querySelectorAll(selecteur).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset[attr] === valeur ? 'true' : 'false'); });
   }
   function maj(){
-    var be = besoins[etat.besoin], cle = be.huile[etat.peau], h = huiles[cle], complet = etat.formule === 'complet';
+    var be = besoins[etat.besoin], conseil = be.huile[etat.peau];
+    var paire = [be.huile.mature, be.huile.mixte].filter(function(v, i, a){ return a.indexOf(v) === i; });
+    var cle = (etat.manuel && paire.indexOf(etat.manuel) > -1) ? etat.manuel : conseil;
+    var h = huiles[cle], complet = etat.formule === 'complet';
+    var autre = paire.filter(function(v){ return v !== cle; })[0];
+    var lienAutre = $('autre-huile');
+    if (paire.length < 2) { lienAutre.style.display = 'none'; }
+    else {
+      lienAutre.style.display = '';
+      lienAutre.dataset.vers = autre;
+      lienAutre.textContent = cle === conseil ? "Ou choisis l'huile de " + huiles[autre].court : "Revenir à l'huile conseillée (" + huiles[conseil].court + ")";
+    }
     presser('[data-besoin]', 'besoin', etat.besoin);
     presser('[data-peau]', 'peau', etat.peau);
     presser('[data-formule]', 'formule', etat.formule);
@@ -604,10 +618,16 @@ var Rituel = (function(){
     if (barre) barre.textContent = 'Rituel ' + be.court + ' · ' + (complet ? '55 €' : '25 €');
   }
   document.addEventListener('click', function(e){
+    if (e.target.closest('#autre-huile')) {
+      var vers = e.target.closest('#autre-huile').dataset.vers;
+      var be = besoins[etat.besoin];
+      etat.manuel = (vers === be.huile[etat.peau]) ? null : vers;
+      maj(); return;
+    }
     var b = e.target.closest('[data-besoin],[data-peau],[data-formule],[data-couleur]');
     if (!b) return;
-    if (b.dataset.besoin) etat.besoin = b.dataset.besoin;
-    if (b.dataset.peau) etat.peau = b.dataset.peau;
+    if (b.dataset.besoin) { etat.besoin = b.dataset.besoin; etat.manuel = null; }
+    if (b.dataset.peau) { etat.peau = b.dataset.peau; etat.manuel = null; }
     if (b.dataset.formule) etat.formule = b.dataset.formule;
     if (b.dataset.couleur) etat.couleur = b.dataset.couleur;
     maj();
