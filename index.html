@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rituels d'automassage visage – Ivé (maquette v2)</title>
+<meta name="description" content="3 minutes par jour pour réveiller les muscles de ton visage : une huile française, un gua sha en porcelaine et les gestes d'une facialiste en vidéo.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Ivé, page Rituels v2 (maquette de travail)">
+<meta property="og:description" content="Maquette de la nouvelle page Rituels d'Ivé. Les valeurs surlignées en jaune sont à confirmer.">
+<meta property="og:image" content="https://convtek.github.io/lp-ive-rituels/assets/geste-bouche.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Biotif';src:url(https://ive-paris.com/cdn/shop/t/30/assets/biotif-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Biotif';src:url(https://ive-paris.com/cdn/shop/t/30/assets/biotif-600i.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
+:root{
+  --vert:#262E21; --brun:#9A5B1E; --brun-texte:#7E4614; --brun-fonce:#86501A;
+  --creme:#FCF2E4; --beige:#F4E2C8; --sable:#EAD3B0; --doux:#5E6455; --blanc-casse:#FFF8EE;
+  --pad:16px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--vert);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.titre{font-family:Biotif,Inter,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.06}
+.titre em{color:var(--brun);font-style:italic}
+.sur{font:600 11.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brun-texte);display:flex;align-items:center;gap:10px}
+.sur::before{content:"";width:26px;height:1px;background:currentColor}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brun);color:var(--creme);font:600 17px/1.2 Inter,sans-serif;padding:17px 24px;text-decoration:none;transition:background .15s}
+.bouton:hover{background:var(--brun-fonce)}
+.bouton .fl{font-weight:400}
+.lien{font-weight:600;color:var(--brun-texte);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.coche{display:inline-flex;align-items:center;gap:6px}
+.coche svg{width:14px;height:14px;flex:none;stroke:var(--brun);fill:none;stroke-width:2.4}
+.etoiles{color:var(--brun);letter-spacing:1px}
+.todo{background:#FFE9A8;outline:1px dashed #C99A2E;padding:0 3px;border-radius:2px;color:var(--vert)}
+.ico{width:22px;height:22px;stroke:var(--vert);fill:none;stroke-width:1.6}
+
+.apercu{background:#FFE9A8;color:#262E21;font:500 12px/1.4 Inter,sans-serif;text-align:center;padding:8px 12px;border-bottom:1px dashed #C99A2E}
+/* Barre d'annonce et en-tête */
+.annonce{background:var(--vert);color:var(--creme);font:600 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;text-align:center;padding:10px 12px}
+.entete{border-bottom:1px solid var(--sable);background:var(--creme)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.entete .logo img{height:42px;width:auto}
+.entete nav{display:none}
+.entete .icones{display:flex;gap:18px}
+.entete .menu-mobile{display:flex;align-items:center}
+
+/* 1. Haut de page */
+#hero{padding:0 0 28px}
+#hero .grille{display:flex;flex-direction:column}
+.hero-visuel{position:relative;margin:0 calc(var(--pad) * -1);aspect-ratio:390/292;overflow:hidden;background:var(--beige)}
+.hero-visuel img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.colis{position:absolute;right:12px;bottom:12px;width:188px;background:var(--creme);box-shadow:0 10px 30px rgba(38,46,33,.25);padding:9px}
+.colis .ligne{display:flex;gap:6px}
+.colis .ligne div{flex:1;aspect-ratio:1;background:#F6E9D6 center/cover no-repeat}
+.colis .ligne .video{background:var(--vert);display:flex;align-items:center;justify-content:center}
+.colis .ligne .video svg{width:24px;height:24px;stroke:var(--creme);fill:none;stroke-width:1.6}
+.colis p{font:600 9.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-top:7px}
+.colis p span{color:var(--brun)}
+.hero-texte{padding-top:16px}
+.note{font-size:13px;color:var(--doux);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.note b{color:var(--vert)}
+#hero h1{font-size:30px;margin:8px 0 10px}
+.sous{font-size:15.5px;line-height:1.5;color:#3B4236}
+#hero .bouton{width:100%;margin-top:16px}
+.sous-bouton{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 8px;font-size:12.5px;color:var(--doux);margin-top:8px}
+.preuves{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--sable);font-size:12.5px}
+.preuves a{text-decoration:none}
+
+/* 2. Comment ça marche */
+#gestes{background:var(--beige);padding:44px 0 46px}
+#gestes h2{font-size:28px;margin:12px 0 12px}
+#gestes .intro{font-size:15.5px;line-height:1.55;color:#3B4236;max-width:36em}
+.etapes{list-style:none;display:grid;gap:12px;margin-top:22px}
+.etape{display:flex;gap:14px;background:var(--creme);align-items:stretch}
+.etape img{width:112px;flex:none;object-fit:cover;aspect-ratio:1/1}
+.etape .txt{padding:12px 12px 12px 0}
+.etape .num{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--brun-texte)}
+.etape h3{font:600 16px/1.25 Inter,sans-serif;margin:5px 0 4px}
+.etape p{font-size:13.5px;line-height:1.45;color:#3B4236}
+.pratique{display:flex;flex-direction:column;gap:4px;margin-top:16px;font:500 11.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.03em;color:var(--vert)}
+.pratique>span::before{content:"·";margin-right:8px;color:var(--brun);font-weight:600}
+#gestes .lien{display:inline-block;margin-top:20px}
+
+/* 3. Configurateur */
+#compose{padding:40px 0 44px;scroll-margin-top:8px}
+#compose h2{font-size:28px;margin:10px 0 16px}
+.colis-grand{background:var(--blanc-casse);border:1px solid var(--sable);padding:12px}
+.colis-grand .t{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);margin-bottom:10px}
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tuile .img{aspect-ratio:1;background:#F6E9D6 center/cover no-repeat;position:relative;transition:opacity .2s}
+.tuile .img .jouer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tuile .img .jouer span{width:34px;height:34px;border-radius:50%;background:rgba(252,242,228,.92);display:flex;align-items:center;justify-content:center}
+.tuile .img .jouer svg{width:13px;height:13px;fill:var(--vert);margin-left:2px}
+.tuile p{font-size:11.5px;line-height:1.3;margin-top:6px;color:#3B4236}
+.tuile b{display:block;font-size:12.5px;color:var(--vert)}
+.tuile.off .img{opacity:.3}
+.tuile .nonincl{display:none;font:600 9.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--brun-texte)}
+.tuile.off .nonincl{display:block}
+.etape-c{margin-top:22px}
+.etape-c .tt{display:flex;align-items:center;gap:10px;font:600 16px/1.2 Inter,sans-serif;margin-bottom:10px}
+.etape-c .n{width:26px;height:26px;border-radius:50%;background:var(--brun);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.etape-c .aide{font-weight:400;font-size:12.5px;color:var(--doux);margin-left:auto;text-align:right}
+.puces{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.puce{background:var(--blanc-casse);border:1px solid var(--sable);padding:13px 12px;font-size:14.5px;font-weight:500;text-align:left;line-height:1.25}
+.puce[aria-pressed="true"]{border:1.5px solid var(--brun);background:#F8E6CC}
+.huile-choisie{display:flex;gap:12px;align-items:center;background:var(--blanc-casse);border:1px solid var(--sable);padding:10px;margin-top:8px}
+.huile-choisie .img{width:56px;height:56px;flex:none;background:center/cover no-repeat}
+.huile-choisie p{font-size:13px;line-height:1.4;color:#3B4236}
+.huile-choisie b{display:block;font-size:14.5px;color:var(--vert)}
+.formule{display:flex;gap:12px;width:100%;text-align:left;background:var(--blanc-casse);border:1px solid var(--sable);padding:12px;margin-top:8px;position:relative;align-items:center}
+.formule[aria-pressed="true"]{border:1.5px solid var(--brun);background:#F8E6CC}
+.formule .imgs{display:flex;flex:none}
+.formule .imgs div{width:44px;height:58px;background:center/cover no-repeat}
+.formule .txt{flex:1;font-size:12.5px;line-height:1.35;color:#3B4236}
+.formule .txt b{display:block;font-size:15px;color:var(--vert);margin-bottom:2px}
+.formule .px{text-align:right;font:600 17px/1.15 Inter,sans-serif;white-space:nowrap}
+.formule .px s{display:block;font-weight:400;font-size:12.5px;color:var(--doux)}
+.formule .px small{display:block;font-weight:600;font-size:11px;color:var(--brun-texte);margin-top:3px}
+.badge{position:absolute;top:-9px;left:12px;background:var(--vert);color:var(--creme);font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px}
+#formule-complet{margin-top:16px}
+.couleurs{display:flex;gap:10px;margin-top:12px;align-items:center;font-size:13.5px;flex-wrap:wrap}
+.coul{display:flex;align-items:center;gap:8px;background:var(--blanc-casse);border:1px solid var(--sable);padding:5px 12px 5px 5px;font-size:14px}
+.coul[aria-pressed="true"]{border:1.5px solid var(--brun)}
+.coul span.img{width:34px;height:34px;background:center/170% no-repeat}
+.pourquoi{font-size:13px;line-height:1.45;color:#3B4236;margin-top:12px;padding-left:10px;border-left:2px solid var(--brun)}
+.recap{margin-top:22px;background:var(--blanc-casse);border:1.5px solid var(--brun)}
+.recap .haut{padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.4}
+.recap .haut b{font-size:15px}
+.recap .haut .p{font:600 22px/1 Inter,sans-serif;text-align:right;white-space:nowrap}
+.recap .haut .p s{display:block;font-size:12.5px;font-weight:400;color:var(--doux);margin-top:4px}
+.recap .bouton{width:100%}
+.reass{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;margin-top:10px}
+.avis-court{margin-top:16px;background:var(--blanc-casse);border:1px solid var(--sable);padding:12px 14px;font-size:14px;line-height:1.45}
+.avis-court .q{font-style:italic;margin-top:4px}
+.avis-court .qui{font:600 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);margin-top:8px}
+.noel{margin-top:12px;background:var(--beige);padding:12px 14px;font-size:13.5px;line-height:1.45}
+.noel b{display:block;font:600 11px/1.2 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--brun-texte);margin-bottom:4px}
+/* 4. Preuves */
+.etude{background:var(--vert);color:var(--creme);padding:44px 0}
+.etude .sur{color:#E3B784}
+.etude h2{font-size:27px;margin:12px 0 12px}
+.etude h2 em{color:#E3B784}
+.etude .intro{font-size:15px;line-height:1.55;color:rgba(252,242,228,.86);max-width:38em}
+.chiffres{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 18px}
+.chiffre b{display:block;font:600 36px/1 'IBM Plex Mono',monospace;color:#E3B784;letter-spacing:-.03em;white-space:nowrap}
+.chiffre span{display:block;font:600 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.renvoi{font-size:12px;line-height:1.5;color:rgba(252,242,228,.72);border-top:1px solid rgba(252,242,228,.18);padding-top:12px}
+.avis{padding:44px 0 40px}
+.avis h2{font-size:27px;margin:12px 0 18px}
+.cartes-avis{display:grid;gap:12px}
+.carte-avis{background:var(--blanc-casse);border:1px solid var(--sable);padding:16px;font-size:15px;line-height:1.5}
+.carte-avis .q{margin-top:6px}
+.carte-avis .qui{font:600 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);margin-top:10px}
+.carte-avis.vide{background:transparent;border:1.5px dashed #C99A2E;color:#7A6A3A;font-size:13.5px;display:flex;align-items:center}
+
+/* 5. Mot de la fondatrice */
+#fondatrice{background:var(--beige);padding:44px 0}
+#fondatrice .grille-f{display:grid;gap:20px}
+#fondatrice img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%}
+#fondatrice blockquote{font-size:16.5px;line-height:1.6;margin-top:12px}
+#fondatrice .signe{font:600 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brun-texte);margin-top:14px}
+
+/* 6. Les 4 huiles en détail */
+#huiles{padding:44px 0 40px}
+#huiles h2{font-size:27px;margin:12px 0 8px}
+#huiles .intro{font-size:15px;color:#3B4236;margin-bottom:16px}
+.acc{border-top:1px solid var(--sable)}
+.acc details{border-bottom:1px solid var(--sable)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .vign{width:46px;height:46px;flex:none;background:center/cover no-repeat}
+.acc summary .nom{flex:1;font-weight:600;font-size:15.5px;line-height:1.3}
+.acc summary .nom small{display:block;font-weight:400;font-size:13px;color:var(--doux)}
+.acc summary .plus{width:22px;height:22px;flex:none;position:relative}
+.acc summary .plus::before,.acc summary .plus::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:1.6px;background:var(--vert);transition:transform .2s}
+.acc summary .plus::after{transform:rotate(90deg)}
+.acc details[open] summary .plus::after{transform:rotate(0)}
+.acc .corps{padding:0 0 14px 58px;font-size:14.5px;line-height:1.55;color:#3B4236}
+
+/* 7. FAQ */
+#faq{padding:40px 0 44px;background:var(--creme)}
+#faq h2{font-size:27px;margin:12px 0 16px}
+.acc.faq summary .nom{font-size:15.5px;font-weight:600}
+.acc.faq .corps{padding-left:0;padding-right:28px}
+.acc.faq .corps .todo{display:inline-block;margin-top:4px}
+
+/* 8. Rappel final */
+#final{background:var(--vert);color:var(--creme);text-align:center;padding:48px 0 52px}
+#final h2{font-size:32px;margin-bottom:20px}
+#final h2 em{color:#E3B784}
+#final .bouton{width:100%;max-width:420px}
+#final .sous-final{font-size:13px;color:rgba(252,242,228,.8);margin-top:10px}
+.pied{background:#1C2219;color:rgba(252,242,228,.6);text-align:center;font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:22px 16px 96px}
+
+/* Barre fixe mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--vert);color:var(--creme);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;transform:translateY(110%);transition:transform .25s;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.barre.on{transform:translateY(0)}
+.barre .txt{flex:1;line-height:1.25}
+.barre .txt b{display:block;font-size:14.5px}
+.barre .txt span{font-size:12px;color:rgba(252,242,228,.75)}
+.barre .bouton{padding:13px 18px;font-size:15.5px}
+
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--vert);color:var(--creme);padding:12px 16px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (min-width:900px){
+  :root{--pad:40px}
+  body{font-size:17px}
+  .annonce{font-size:11px;padding:11px}
+  .entete .wrap{height:72px}
+  .entete nav{display:flex;gap:28px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+  .entete nav a{text-decoration:none}
+  .entete .logo img{height:48px}
+  .entete .menu-mobile{display:none}
+  #hero{padding:48px 0 64px}
+  #hero .grille{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}
+  .hero-visuel{order:2;margin:0;aspect-ratio:1/1;max-height:600px}
+  .colis{right:auto;left:20px;bottom:20px;width:250px;padding:12px}
+  .colis p{font-size:11px}
+  .hero-texte{order:1;padding:0}
+  #hero h1{font-size:52px;margin:14px 0 18px}
+  .sous{font-size:18px;max-width:30em}
+  #hero .bouton{width:auto;margin-top:26px;padding:19px 30px;font-size:18px}
+  .sous-bouton{justify-content:flex-start;font-size:13.5px;margin-top:12px}
+  .preuves{justify-content:flex-start;gap:12px 26px;font-size:14px;margin-top:26px;padding-top:18px;max-width:560px}
+  #gestes{padding:84px 0 88px}
+  #gestes h2{font-size:44px;max-width:15em;margin:16px 0 16px}
+  #gestes .intro{font-size:18px}
+  .etapes{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .etape{flex-direction:column;gap:0}
+  .etape img{width:100%;aspect-ratio:4/3}
+  .etape .txt{padding:20px 22px 24px}
+  .etape h3{font-size:19px;margin:8px 0 6px}
+  .etape p{font-size:15px}
+  .pratique{flex-direction:row;flex-wrap:wrap;gap:6px 22px;font-size:13px;margin-top:26px}
+  .pratique>span:first-child::before{display:none}
+  #gestes .lien{margin-top:28px}
+  #compose{padding:84px 0 90px}
+  #compose .grille-c{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start}
+  #compose .panneau{position:sticky;top:24px}
+  #compose h2{font-size:44px;margin:16px 0 22px}
+  .colis-grand{padding:16px}
+  .tuiles{grid-template-columns:1fr 1fr;gap:12px}
+  .tuile:first-child{grid-column:1 / -1}
+  .tuile:first-child .img{aspect-ratio:4/3}
+  .tuile p{font-size:13px}
+  .tuile b{font-size:14px}
+  .etape-c:first-child{margin-top:0}
+  .etape-c{margin-top:28px}
+  .etape-c .tt{font-size:18px}
+  .puce{font-size:15.5px;padding:15px 14px}
+  .formule .txt b{font-size:16.5px}
+  .formule .px{font-size:19px}
+  .recap .haut{padding:16px 18px;font-size:14.5px}
+  .recap .haut .p{font-size:26px}
+  .recap .bouton{padding:20px;font-size:18px}
+  .reass{justify-content:flex-start;font-size:13.5px}
+  .etude{padding:80px 0}
+  .etude .grille-e{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
+  .etude h2{font-size:42px;margin:16px 0 16px}
+  .etude .intro{font-size:17px}
+  .chiffres{margin:0 0 22px;gap:28px}
+  .chiffre b{font-size:52px}
+  .avis{padding:80px 0 72px}
+  .avis h2{font-size:40px;margin:16px 0 28px}
+  .cartes-avis{grid-template-columns:repeat(3,1fr);gap:20px}
+  .carte-avis{padding:22px;font-size:16px}
+  #fondatrice{padding:80px 0}
+  #fondatrice .grille-f{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+  #fondatrice img{aspect-ratio:4/5}
+  #fondatrice blockquote{font-size:20px}
+  #huiles{padding:80px 0 72px}
+  #huiles .grille-h{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  #huiles h2{font-size:40px;margin:16px 0 12px}
+  .acc summary{padding:16px 0}
+  .acc summary .vign{width:56px;height:56px}
+  .acc summary .nom{font-size:17px}
+  .acc .corps{padding-left:68px;font-size:15.5px}
+  #faq{padding:80px 0 80px}
+  #faq .grille-q{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  #faq h2{font-size:40px;margin:16px 0 0}
+  .acc.faq summary .nom{font-size:17px}
+  .acc.faq .corps{padding-left:0;font-size:15.5px}
+  #final{padding:88px 0 92px}
+  #final h2{font-size:52px;margin-bottom:28px}
+  #final .bouton{width:auto;padding:20px 34px;font-size:18px}
+  .pied{padding-bottom:24px}
+  .barre{display:none}
+  .toast{bottom:32px}
+}
+</style>
+</head>
+<body>
+<div class="apercu">Maquette de travail, page Rituels v2. Les valeurs surlignées en jaune sont à confirmer par Ivé. Le panier est simulé.</div>
+
+<div class="annonce">Livraison offerte dès <span class="todo">45 €</span> · Expédié en 48 h depuis la France</div>
+
+<header class="entete">
+  <div class="wrap">
+    <button aria-label="Menu" class="menu-mobile"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="logo" href="#"><img src="assets/logo.png" alt="Ivé"></a>
+    <nav aria-label="Navigation principale"><a href="#">Les huiles</a><a href="#">Rituels</a><a href="#">À propos</a><a href="#">Le journal</a><a href="#">Soin facialiste</a></nav>
+    <div class="icones">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <svg class="ico" viewBox="0 0 24 24" aria-label="Panier"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. HAUT DE PAGE -->
+<section id="hero">
+  <div class="wrap grille">
+    <div class="hero-visuel">
+      <img src="assets/geste-bouche.jpg" alt="Geste d'automassage autour de la bouche, du bout des doigts" fetchpriority="high">
+      <div class="colis">
+        <div class="ligne">
+          <div style="background-image:url(assets/Huile_Courge_3.webp)" role="img" aria-label="Flacon d'huile Ivé"></div>
+          <div style="background-image:url(assets/Gua_sha_prune.webp)" role="img" aria-label="Gua sha en porcelaine"></div>
+          <div class="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="#FCF2E4"/></svg></div>
+        </div>
+        <p>Huile <span>+</span> gua sha <span>+</span> vidéos des gestes</p>
+      </div>
+    </div>
+    <div class="hero-texte">
+      <div class="note"><span class="etoiles" aria-hidden="true">★★★★★</span><b>5,0/5</b> sur <span class="todo">XX</span> avis vérifiés</div>
+      <h1 class="titre" id="hero-titre">3 minutes par jour pour réveiller <em>les muscles de ton visage.</em></h1>
+      <p class="sous">Une huile française, un gua sha en porcelaine et les gestes d'une facialiste en vidéo. Ta peau gagne en tonus et en éclat.</p>
+      <a class="bouton" id="cta-hero" href="#compose">Je compose mon rituel · 55 € <span class="fl">→</span></a>
+      <div class="sous-bouton"><span>Ou l'huile seule à 25 €</span><span>·</span><span>Paiement sécurisé</span></div>
+      <div class="preuves">
+        <a class="coche" href="#preuves"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Méthode étudiée*</a>
+        <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Huiles françaises</span>
+        <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Vidéos des gestes incluses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. COMMENT ÇA MARCHE -->
+<section id="gestes">
+  <div class="wrap">
+    <p class="sur">Comment ça marche</p>
+    <h2 class="titre">Ton visage a plus de 40 muscles. <em>Tu entraînes ton corps, pas eux ?</em></h2>
+    <p class="intro">Un muscle qu'on ne fait jamais travailler perd sa tonicité, et ça se voit : traits tirés, teint terne, ovale qui se relâche. 3 minutes par jour suffisent pour les remettre en mouvement.</p>
+    <ol class="etapes">
+      <li class="etape">
+        <img src="assets/ive-courge-fougeres.webp" alt="Flacon d'huile Ivé posé dans les fougères" loading="lazy">
+        <div class="txt"><span class="num">01</span><h3>Chauffe l'huile</h3><p>Quelques gouttes entre tes paumes, pour que tes doigts glissent sans tirer la peau.</p></div>
+      </li>
+      <li class="etape">
+        <img src="assets/geste-oeil.jpg" alt="Geste d'automassage autour de l'œil, du bout des doigts" loading="lazy">
+        <div class="txt"><span class="num">02</span><h3>Suis les gestes</h3><p>Échauffe, étire, repulpe, zone par zone. Eva, facialiste, te guide en vidéo grâce au QR code glissé dans ton colis.</p></div>
+      </li>
+      <li class="etape">
+        <img src="assets/geste-guasha.jpg" alt="Gua sha glissé sur la joue" loading="lazy">
+        <div class="txt"><span class="num">03</span><h3>Prolonge au gua sha</h3><p>Sur l'ovale, la mâchoire et le cou, pour finir le rituel.</p></div>
+      </li>
+    </ol>
+    <p class="pratique"><span>Un flacon de 30 ml dure environ <span class="todo">X semaines</span></span><span><span class="todo">Le soir</span>, sur peau propre</span><span><span class="todo">3 à 4</span> gouttes</span></p>
+    <a class="lien" href="#compose">Je compose mon rituel →</a>
+  </div>
+</section>
+
+<!-- 3. CONFIGURATEUR -->
+<section id="compose">
+  <div class="wrap">
+    <p class="sur">Compose ton rituel</p>
+    <h2 class="titre">Ton rituel en <em>3 choix.</em></h2>
+    <div class="grille-c">
+      <div class="panneau">
+        <div class="colis-grand">
+          <p class="t">Dans ton colis</p>
+          <div class="tuiles">
+            <div class="tuile"><div class="img" id="tuile-huile" style="background-image:url(assets/Huile_Courge_3.webp)" role="img" aria-label="Flacon de l'huile choisie"></div><p><b>Ton huile</b><span id="tuile-huile-nom">Courge BIO</span>, 30 ml, française</p></div>
+            <div class="tuile" id="tuile-gs"><div class="img" id="tuile-gs-img" style="background-image:url(assets/Gua_sha_prune.webp)" role="img" aria-label="Gua sha en porcelaine"></div><p><b>Le gua sha</b>Porcelaine de Limoges, avec sa pochette</p><span class="nonincl">Non inclus dans l'huile seule</span></div>
+            <div class="tuile"><div class="img" style="background-image:url(assets/geste-lion.jpg)" role="img" aria-label="Extrait des vidéos de gestes"><div class="jouer"><span><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></span></div></div><p><b>Les vidéos</b>Gestes pas à pas, QR code</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="choix">
+        <div class="etape-c" id="etape1">
+          <div class="tt"><span class="n">1</span>Ton besoin</div>
+          <div class="puces" id="puces-besoin">
+            <button class="puce" data-besoin="rides" aria-pressed="true">Rides et ridules</button>
+            <button class="puce" data-besoin="eclat" aria-pressed="false">Teint terne</button>
+            <button class="puce" data-besoin="relachement" aria-pressed="false">Relâchement</button>
+            <button class="puce" data-besoin="rougeurs" aria-pressed="false">Rougeurs</button>
+          </div>
+        </div>
+
+        <div class="etape-c">
+          <div class="tt"><span class="n">2</span><span id="titre-etape2">Ta peau</span><span class="aide" id="aide-etape2">on choisit l'huile pour toi</span></div>
+          <div class="puces" id="puces-peau">
+            <button class="puce" data-peau="mature" aria-pressed="true">Mature ou sèche</button>
+            <button class="puce" data-peau="mixte" aria-pressed="false">Mixte à grasse</button>
+          </div>
+          <div class="huile-choisie"><div class="img" id="huile-img" style="background-image:url(assets/Huile_Courge_3.webp)"></div><p><b id="huile-nom">Ton huile : courge BIO</b><span id="huile-desc">Riche en bêta-carotène, elle nourrit et repulpe les peaux matures et ternes.</span></p></div>
+        </div>
+
+        <div class="etape-c">
+          <div class="tt"><span class="n">3</span>Ta formule</div>
+          <button class="formule" id="formule-complet" data-formule="complet" aria-pressed="true">
+            <span class="badge">Recommandé</span>
+            <span class="imgs"><span class="f-huile" style="display:block;width:44px;height:58px;background:url(assets/Huile_Courge_3.webp) center/cover"></span><span class="f-gs" style="display:block;width:44px;height:58px;background:url(assets/Gua_sha_prune.webp) center/cover"></span></span>
+            <span class="txt"><b>Le rituel complet</b>Huile + gua sha + pochette + vidéos</span>
+            <span class="px">55 €<s>60 €</s><small>-5 € sur le gua sha</small></span>
+          </button>
+          <button class="formule" data-formule="huile" aria-pressed="false">
+            <span class="imgs"><span class="f-huile" style="display:block;width:44px;height:58px;background:url(assets/Huile_Courge_3.webp) center/cover"></span></span>
+            <span class="txt"><b>L'huile seule</b>Huile + vidéos des gestes</span>
+            <span class="px">25 €</span>
+          </button>
+          <div class="couleurs" id="couleurs">Gua sha :
+            <button class="coul" data-couleur="prune" aria-pressed="true"><span class="img" style="background-image:url(assets/Gua_sha_prune.webp)"></span>Prune</button>
+            <button class="coul" data-couleur="orange" aria-pressed="false"><span class="img" style="background-image:url(assets/Gua_sha_orange.webp)"></span>Orange</button>
+          </div>
+          <p class="pourquoi">Pourquoi le gua sha ? Il prolonge les gestes des doigts sur l'ovale et le cou, sans tirer la peau.</p>
+        </div>
+
+        <div class="recap">
+          <div class="haut"><div><b id="recap-titre">Rituel rides et ridules</b><br><span id="recap-detail">Huile de courge BIO + gua sha prune</span></div><div class="p" id="recap-prix">55 €<s>60 €</s></div></div>
+          <button class="bouton" id="ajouter">Ajouter mon rituel au panier <span class="fl">→</span></button>
+        </div>
+        <div class="reass">
+          <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Livraison offerte dès <span class="todo">45 €</span></span>
+          <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Expédié en 48 h</span>
+          <span class="coche"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Paiement sécurisé</span>
+        </div>
+        <div class="avis-court"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><p class="q">Très belle présentation dans sa pochette […] L'objet est beau, pratique et la céramique rend l'accessoire très agréable à utiliser, surface douce et lisse.</p><p class="qui">Bernardin · achat vérifié · gua sha</p></div>
+        <div class="noel"><b>À offrir</b>Commande avant le <span class="todo">XX décembre</span> pour une livraison avant Noël. Le gua sha arrive dans sa pochette. Dernière minute ? La carte cadeau part par email.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PREUVES -->
+<section id="preuves">
+  <div class="etude">
+    <div class="wrap grille-e">
+      <div>
+        <p class="sur">La méthode a été étudiée</p>
+        <h2 class="titre">3 minutes par jour, <em>des effets mesurés en 2 semaines.</em></h2>
+        <p class="intro">50 femmes de 40 à 60 ans ont pratiqué chaque jour 3 minutes d'automassage du visage avec une huile végétale, pendant 2 semaines.</p>
+      </div>
+      <div>
+        <div class="chiffres">
+          <div class="chiffre"><b>-23,8 %</b><span>de ridules*</span></div>
+          <div class="chiffre"><b>+16,7 %</b><span>d'éclat*</span></div>
+        </div>
+        <p class="renvoi">*Étude Flament et al., International Journal of Cosmetic Science, 2023. Résultats de la méthode d'automassage, mesurés avec une huile végétale qui n'est pas une huile Ivé.</p>
+      </div>
+    </div>
+  </div>
+  <div class="avis">
+    <div class="wrap">
+      <p class="sur">Ce que vous en dites</p>
+      <h2 class="titre">5,0/5 sur <span class="todo">XX</span> <em>avis vérifiés.</em></h2>
+      <div class="cartes-avis">
+        <div class="carte-avis"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><p class="q">J'adore l'huile Courge IVÉ, très agréable sur la peau et l'odeur est top !!!</p><p class="qui">Victoria · achat vérifié · huile de courge BIO</p></div>
+        <div class="carte-avis"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><p class="q">Huiles de super qualité ! Idéal comme cadeau à offrir autour de moi. J'adore !</p><p class="qui">Cla · achat vérifié · huile de carotte BIO</p></div>
+        <div class="carte-avis vide">Emplacement pour un avis sur les résultats, à collecter auprès des clientes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MOT DE LA FONDATRICE -->
+<section id="fondatrice">
+  <div class="wrap grille-f">
+    <img src="assets/ive-fondatrice.jpg" alt="Eva, facialiste et fondatrice d'Ivé, un flacon d'huile à la main" loading="lazy">
+    <div>
+      <p class="sur">Le mot de la fondatrice</p>
+      <blockquote>C'est en découvrant l'importance des muscles du visage, trop souvent ignorés, et l'impact réel des gestes manuels sur la qualité de la peau, que j'ai eu le déclic de créer Ivé. En tant que facialiste, j'ai voulu lancer une marque qui prône le mouvement, pour démocratiser l'automassage comme nouvelle skincare.</blockquote>
+      <p class="signe">Eva, facialiste et fondatrice d'Ivé</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LES 4 HUILES EN DÉTAIL -->
+<section id="huiles">
+  <div class="wrap grille-h">
+    <div>
+      <p class="sur">De la graine au flacon</p>
+      <h2 class="titre">Les 4 huiles <em>en détail.</em></h2>
+      <p class="intro">Cultivées, récoltées et produites en France.</p>
+    </div>
+    <div class="acc">
+      <details><summary><span class="vign" style="background-image:url(assets/Huile_Courge_3.webp)"></span><span class="nom">Huile de courge BIO<small>30 ml · 25 €</small></span><span class="plus"></span></summary><p class="corps">Riche en bêta-carotène et phytostérols, elle régénère et repulpe les peaux ternes et matures.</p></details>
+      <details><summary><span class="vign" style="background-image:url(assets/Huile_noisette_3.webp)"></span><span class="nom">Huile de noisette<small>30 ml · 25 €</small></span><span class="plus"></span></summary><p class="corps">Riche en vitamine E, elle pénètre vite sans film gras et convient aux peaux mixtes à grasses.</p></details>
+      <details><summary><span class="vign" style="background-image:url(assets/Huile_carotte_3.webp)"></span><span class="nom">Huile de carotte BIO<small>30 ml · 25 €</small></span><span class="plus"></span></summary><p class="corps">Riche en bêta-carotène et provitamine A, elle redonne de l'éclat aux teints ternes et sublime le hâle.</p></details>
+      <details><summary><span class="vign" style="background-image:url(assets/Huile_prune_3.webp)"></span><span class="nom">Huile de prune BIO<small>30 ml · 25 €</small></span><span class="plus"></span></summary><p class="corps">Riche en vitamines E et A, elle enveloppe et protège les peaux sensibles.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section id="faq">
+  <div class="wrap grille-q">
+    <div>
+      <p class="sur">Avant de commander</p>
+      <h2 class="titre">Tes questions, <em>nos réponses.</em></h2>
+    </div>
+    <div class="acc faq">
+      <details open><summary><span class="nom">La livraison est-elle offerte ?</span><span class="plus"></span></summary><p class="corps">Oui, dès <span class="todo">45 €</span>, en point relais ou à domicile. Ta commande part sous 48 h depuis la France et arrive en 2 à 5 jours.<br><span class="todo">En dessous : 4 € en relais, 5,90 € à domicile, à confirmer avec la nouvelle règle</span></p></details>
+      <details><summary><span class="nom">Je n'ai jamais fait d'automassage. Comment savoir quels gestes faire ?</span><span class="plus"></span></summary><p class="corps">Ton rituel arrive avec un QR code qui donne accès aux vidéos : tu suis les gestes pas à pas, quelques minutes par jour.</p></details>
+      <details><summary><span class="nom">Combien de temps dure un flacon ?</span><span class="plus"></span></summary><p class="corps"><span class="todo">Environ X semaines en usage quotidien, à renseigner par Ivé</span></p></details>
+      <details><summary><span class="nom">Au bout de combien de temps voit-on une différence ?</span><span class="plus"></span></summary><p class="corps">Dès le premier massage, la peau est plus fraîche et détendue. Ensuite, c'est la régularité qui compte : l'étude citée plus haut a mesuré ses effets après 2 semaines de pratique quotidienne.</p></details>
+      <details><summary><span class="nom">Le gua sha est-il indispensable ?</span><span class="plus"></span></summary><p class="corps">Non, tous les gestes se font avec les doigts. Le gua sha prolonge le rituel sur l'ovale et le cou.<br><span class="todo">Réponse à valider par Eva</span></p></details>
+      <details><summary><span class="nom">J'ai la peau sensible ou grasse, c'est pour moi ?</span><span class="plus"></span></summary><p class="corps">Oui. Chaque huile correspond à un type de peau : prune pour les peaux sensibles, noisette pour les peaux mixtes à grasses. Le configurateur la choisit pour toi, et quelques gouttes suffisent.<br><span class="todo">Réponse à valider par Eva</span></p></details>
+      <details><summary><span class="nom">Le gua sha en porcelaine est-il fragile ?</span><span class="plus"></span></summary><p class="corps"><span class="todo">Réponse à fournir par Ivé : résistance, entretien</span></p></details>
+      <details><summary><span class="nom">Je veux l'offrir : jusqu'à quand commander pour Noël ?</span><span class="plus"></span></summary><p class="corps">Jusqu'au <span class="todo">XX décembre</span> pour une livraison avant Noël. Après, la carte cadeau part par email.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. RAPPEL FINAL -->
+<section id="final">
+  <div class="wrap">
+    <h2 class="titre">Ton visage a besoin <em>de bouger.</em></h2>
+    <a class="bouton" id="cta-final" href="#compose">Je compose mon rituel · 55 € <span class="fl">→</span></a>
+    <p class="sous-final">Livraison offerte dès <span class="todo">45 €</span> · Expédié en 48 h</p>
+  </div>
+</section>
+
+</main>
+<footer class="pied">Pied de page du thème Ivé, inchangé</footer>
+
+<div class="barre" id="barre" aria-hidden="true">
+  <div class="txt"><b id="barre-titre">Rituel rides · 55 €</b><span>Expédié en 48 h · vidéos incluses</span></div>
+  <button class="bouton" id="barre-ajouter" tabindex="-1">Ajouter</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Titre du haut de page selon l'angle de la pub : ?besoin=rides|eclat|relachement|rougeurs
+(function(){
+  var titres = {
+    rides: '3 minutes par jour pour réveiller les muscles de ton visage <em>et aider à prévenir les signes de l\'âge.</em>',
+    eclat: '3 minutes par jour pour <em>un teint plus lumineux.</em>',
+    relachement: '3 minutes par jour pour <em>un visage plus tonique.</em>',
+    rougeurs: '3 minutes par jour, <em>tout en douceur pour les peaux sensibles.</em>'
+  };
+  var b = new URLSearchParams(location.search).get('besoin');
+  var h = document.getElementById('hero-titre');
+  if (b && titres[b] && h) h.innerHTML = titres[b];
+})();
+
+// Configurateur : besoin + peau donnent l'huile, puis formule et couleur du gua sha
+var Rituel = (function(){
+  var huiles = {
+    courge:  {nom:'Huile de courge BIO', court:'courge BIO', tuile:'Courge BIO', img:'assets/Huile_Courge_3.webp', desc:"Riche en bêta-carotène, elle nourrit et repulpe les peaux matures et ternes."},
+    noisette:{nom:'Huile de noisette', court:'noisette', tuile:'Noisette', img:'assets/Huile_noisette_3.webp', desc:"Riche en vitamine E, elle pénètre vite sans film gras. Pour les peaux mixtes à grasses."},
+    carotte: {nom:'Huile de carotte BIO', court:'carotte BIO', tuile:'Carotte BIO', img:'assets/Huile_carotte_3.webp', desc:"Riche en provitamine A, elle ravive l'éclat des teints ternes."},
+    prune:   {nom:'Huile de prune BIO', court:'prune BIO', tuile:'Prune BIO', img:'assets/Huile_prune_3.webp', desc:"Riche en vitamines E et A, elle enveloppe et protège les peaux sensibles."}
+  };
+  var besoins = {
+    rides:      {recap:'rides et ridules', court:'rides', huile:{mature:'courge', mixte:'noisette'}},
+    eclat:      {recap:'teint terne', court:'éclat', huile:{mature:'courge', mixte:'carotte'}},
+    relachement:{recap:'relâchement', court:'relâchement', huile:{mature:'prune', mixte:'noisette'}},
+    rougeurs:   {recap:'rougeurs', court:'rougeurs', huile:{mature:'prune', mixte:'prune'}, sansPeau:true}
+  };
+  var gs = {prune:'assets/Gua_sha_prune.webp', orange:'assets/Gua_sha_orange.webp'};
+  var etat = {besoin:'rides', peau:'mature', formule:'complet', couleur:'prune'};
+  var p = new URLSearchParams(location.search).get('besoin');
+  if (p && besoins[p]) etat.besoin = p;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function presser(selecteur, attr, valeur){
+    document.querySelectorAll(selecteur).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset[attr] === valeur ? 'true' : 'false'); });
+  }
+  function maj(){
+    var be = besoins[etat.besoin], cle = be.huile[etat.peau], h = huiles[cle], complet = etat.formule === 'complet';
+    presser('[data-besoin]', 'besoin', etat.besoin);
+    presser('[data-peau]', 'peau', etat.peau);
+    presser('[data-formule]', 'formule', etat.formule);
+    presser('[data-couleur]', 'couleur', etat.couleur);
+    $('puces-peau').style.display = be.sansPeau ? 'none' : '';
+    $('titre-etape2').textContent = be.sansPeau ? 'Ton huile' : 'Ta peau';
+    $('aide-etape2').textContent = be.sansPeau ? 'une seule huile pour les rougeurs' : "on choisit l'huile pour toi";
+    $('huile-img').style.backgroundImage = 'url(' + h.img + ')';
+    $('huile-nom').textContent = 'Ton huile : ' + h.court;
+    $('huile-desc').textContent = h.desc;
+    $('tuile-huile').style.backgroundImage = 'url(' + h.img + ')';
+    $('tuile-huile-nom').textContent = h.tuile;
+    $('tuile-gs-img').style.backgroundImage = 'url(' + gs[etat.couleur] + ')';
+    $('tuile-gs').classList.toggle('off', !complet);
+    document.querySelectorAll('.f-huile').forEach(function(e){ e.style.backgroundImage = 'url(' + h.img + ')'; });
+    document.querySelectorAll('.f-gs').forEach(function(e){ e.style.backgroundImage = 'url(' + gs[etat.couleur] + ')'; });
+    $('couleurs').style.display = complet ? '' : 'none';
+    $('recap-titre').textContent = 'Rituel ' + be.recap;
+    $('recap-detail').textContent = complet ? h.nom + ' + gua sha ' + etat.couleur : h.nom + ' seule, vidéos incluses';
+    $('recap-prix').innerHTML = complet ? '55 €<s>60 €</s>' : '25 €';
+    var barre = $('barre-titre');
+    if (barre) barre.textContent = 'Rituel ' + be.court + ' · ' + (complet ? '55 €' : '25 €');
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-besoin],[data-peau],[data-formule],[data-couleur]');
+    if (!b) return;
+    if (b.dataset.besoin) etat.besoin = b.dataset.besoin;
+    if (b.dataset.peau) etat.peau = b.dataset.peau;
+    if (b.dataset.formule) etat.formule = b.dataset.formule;
+    if (b.dataset.couleur) etat.couleur = b.dataset.couleur;
+    maj();
+  });
+  function ajouter(){
+    var t = $('toast');
+    t.textContent = 'Ajouté au panier : ' + $('recap-titre').textContent + ', ' + $('recap-detail').textContent + ' (maquette)';
+    t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+  document.addEventListener('DOMContentLoaded', function(){ maj(); });
+  $('ajouter') && $('ajouter').addEventListener('click', ajouter);
+  if (document.readyState !== 'loading') maj();
+  return {ajouter:ajouter, etat:etat, maj:maj};
+})();
+
+// Barre fixe mobile : visible une fois le bouton du haut de page sorti de l'écran,
+// cachée quand le bouton du configurateur ou le rappel final sont visibles
+(function(){
+  var barre = document.getElementById('barre');
+  var vus = {};
+  var cibles = ['cta-hero', 'ajouter', 'cta-final'].map(function(id){ return document.getElementById(id); });
+  var io = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(e){ vus[e.target.id] = e.isIntersecting; });
+    var montrer = !vus['cta-hero'] && !vus['ajouter'] && !vus['cta-final'];
+    barre.classList.toggle('on', montrer);
+    barre.setAttribute('aria-hidden', montrer ? 'false' : 'true');
+    document.getElementById('barre-ajouter').tabIndex = montrer ? 0 : -1;
+  });
+  cibles.forEach(function(c){ vus[c.id] = true; io.observe(c); });
+  document.getElementById('barre-ajouter').addEventListener('click', Rituel.ajouter);
+})();
+</script>
+</body>
+</html>
